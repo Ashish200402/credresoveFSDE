@@ -1,0 +1,932 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Relay · Portable sales desk</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMwODY5NTUiLz48cGF0aCBkPSJNOCAyMyAxOSA5aDEyTDIwIDIzWm0wIDggNS02aDEwbDktMTF2OWwtNyA4WiIgZmlsbD0iI2FkZjJjZCIvPjwvc3ZnPg0K"><style>*{box-sizing:border-box}
+:root{font:16px/1.48 "Segoe UI",system-ui,sans-serif;color:#182827;--muted:#637372;--line:#e1e8e7;--teal:#056b55;--tint:#e6f5ee;--bg:#f6f8f8}
+body,h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,nav,header,.brand,.between,.label,.row,.search,.online,.tools,.threadhead,.msg,.stamp,.next,.entry,.slot{display:flex;align-items:center;gap:9px}
+button,select,input,textarea{border:1px solid #d8e2df;border-radius:9px;background:white;padding:9px 12px;font-size:.9rem}
+button{justify-content:center;font-weight:550;transition:background .15s;white-space:nowrap}
+button:hover{background:#eff5f3}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #119674;outline-offset:2px}
+svg,img{flex:none}
+button.primary{background:var(--teal);border-color:transparent;color:white}
+.primary:hover{background:#064c40}
+.soft,.on{background:var(--tint);border-color:transparent;color:#05684f}
+.plain,.flag,nav button{border:none;background:none}
+.wide{width:100%;margin:14px 0}
+.compact{display:none}
+h1{font-size:1.7rem;letter-spacing:-.8px}
+h2{font-size:1.2rem;letter-spacing:-.5px}
+h3{font-size:1rem;margin-bottom:12px;letter-spacing:-.2px}
+small{font-size:.8rem;color:var(--muted);font-weight:400}
+hr{margin:23px 0;border:0;border-bottom:1px solid var(--line)}
+header{height:72px;padding:0 2.1vw;border-bottom:1px solid var(--line);gap:22px}
+.brand{font-weight:750;letter-spacing:-1px;font-size:1.55rem}
+nav{margin-left:3vw;gap:5px;color:#526461}
+nav button{height:40px}
+.online{margin-left:auto;font-size:.875rem;color:#425955}
+.online i{width:8px;height:8px;border-radius:50%;background:#12a474;box-shadow:0 0 0 4px #e4f8f1}
+.desk{height:calc(100dvh - 72px);display:grid;grid-template-columns:clamp(282px,24%,365px) minmax(0,1fr) clamp(295px,25%,380px)}
+.leads,.thread{display:flex;flex-direction:column;min-height:0}
+.leads{border-right:1px solid var(--line)}
+.pad,.details{padding:22px}
+.between,.row{justify-content:space-between}
+h2 small{background:var(--bg);padding:2px 7px;border-radius:6px;vertical-align:middle}
+.search{margin-top:17px;position:relative;color:var(--muted)}
+.search svg{position:absolute;left:12px}
+.search input{width:100%;padding-left:38px;background:var(--bg)}
+#list,.details,#log{overflow:auto;scrollbar-width:thin;scrollbar-color:#d4dfdc transparent}
+#list{padding:0 10px 15px}
+.lead{border:1px solid transparent;gap:12px;padding:16px 12px;width:100%;font-weight:400;text-align:left;white-space:normal}
+.lead.active{background:#eaf6f1;border-color:#c4e7d9}
+.flex{flex:1;min-width:0}
+.lead b,.lead .between>span:first-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.lead b,.entry b{font-size:.97rem;font-weight:620}
+.lead .between+div,.threadhead span:not(.tag,.avatar){margin-top:5px;color:var(--muted);font-size:.875rem}
+.avatar{width:40px;height:40px;flex:none;border-radius:50%;display:inline-grid;place-items:center;letter-spacing:.3px;font-weight:650;font-size:.875rem;background:#d9e6ff;color:#3e5799}
+.a1{background:#fae5d8;color:#925035}.a2{background:#d7f3ed;color:#156655}.a3{background:#fce0ec;color:#9c4562}.a4{background:#ffefc8;color:#865e29}.a5{background:#eae3fe;color:#6842a5}
+.tag{display:inline-block;padding:3px 8px;background:#eceff1;color:#596564;border-radius:6px;font-size:.78rem;font-weight:550;line-height:1.4}
+.Qualified{background:#d7f3e6;color:#087455}.Booked{background:#e2edff;color:#325da5}.Engaged{background:#ede8ff;color:#644ba0}.Handoff{background:#fff0d3;color:#8b5706}.Lost,.Opted{background:#fce6e7;color:#994743}
+.threadhead{padding:17px 5%;border-bottom:1px solid var(--line);gap:13px}
+#log{flex:1;background:#f8faf9;padding:14px 5%}
+.divider{font-size:.8rem;color:var(--muted);text-align:center;margin:3px 0 18px}
+.msg{align-items:flex-start;gap:11px;margin-bottom:22px}
+.msg>div{max-width:82%}
+.msg .avatar{width:31px;height:31px;font-size:.75rem}
+.customer{flex-direction:row-reverse}
+.stamp{font-size:.875rem;font-weight:600;margin-bottom:5px;min-height:22px}
+.customer .stamp{justify-content:flex-end}
+.flag{color:#81938e;padding:2px}.flag svg{width:14px;height:14px}.flag.bad{color:red}
+.msg p{background:white;border:1px solid var(--line);border-radius:3px 15px 15px 15px;padding:12px 16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.customer p{background:#096955;color:white;border:0;border-radius:15px 3px 15px 15px}
+footer{background:#f8faf9;padding:12px 5% 22px}
+.tools{flex-wrap:wrap;gap:7px}
+.tools button{padding:7px 11px}
+#chat{background:white;border:1px solid #c9d8d4;border-radius:14px;padding:10px 13px;margin-top:12px;box-shadow:0 3px 10px #18372c08}
+#chat textarea{font-size:1rem;border:0;outline:0;width:100%;padding:2px;resize:none}
+#chat:focus-within{border-color:#36886d}
+#chat button{padding:8px 16px}
+.details{border-left:1px solid var(--line);padding:26px 8%}
+.summary{color:white;position:relative;overflow:hidden;background:linear-gradient(120deg,#103f37,#076750);border-radius:14px;padding:20px;margin:22px 0 24px;font-size:.875rem;isolation:isolate}
+.summary:before{content:"";position:absolute;width:290px;height:290px;right:-175px;top:-130px;background:repeating-radial-gradient(ellipse at center,transparent 0 6px,#82edc34d 7px,transparent 8px);transform:skew(-22deg);z-index:-1}
+.summary h1{font-size:1.5rem;margin:12px 0 4px}
+.summary hr{border-color:#ffffff40;margin:14px 0}
+.summary b{font-size:1.1rem}
+.summary small,.label{color:#bbf0d8}
+.row{margin:11px 0;color:var(--muted);font-size:.9rem;align-items:flex-start}
+.row strong{color:#283835;text-align:right;font-weight:550;max-width:65%}
+.next{align-items:flex-start;background:#eef6f2;border-radius:10px;padding:13px;color:#0a624e;font-size:.9rem;margin:12px 0 20px}
+.pref,label{display:block;font-size:.9rem;font-weight:550}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23556561' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+select,dialog input:not([type=radio]),dialog textarea{display:block;width:100%;margin:8px 0;font-weight:400}
+dialog{color:inherit;border:0;border-radius:18px;width:min(450px,92%);max-height:85vh;padding:24px;box-shadow:0 10px 70px #0d211f20}
+dialog::backdrop{background:#0a211f60}
+dialog p,dialog label,dialog h3,.box p{margin:16px 0}
+dialog p,.box p{color:#536460}
+.option{width:100%;text-align:left;justify-content:flex-start;margin-top:8px;white-space:normal}
+a{color:var(--teal)}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:14px 20px;color:white;background:#163b34;border-radius:10px;z-index:50}
+.overview{min-height:calc(100vh - 72px);background:var(--bg);padding:34px max(4vw,calc((100vw - 1170px)/2))}
+.metrics,.grid{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);margin-top:22px}
+.grid{grid-template-columns:1fr 1fr}
+.box{border:1px solid var(--line);padding:22px;background:white;border-radius:14px}
+.overview>.box{margin-top:20px}
+.metrics span{color:var(--muted)}
+.track{background:#f0f5f3;border-radius:6px}
+.track i{display:block;height:9px;background:#159274;border-radius:6px}
+.entry{border:0;border-top:1px solid var(--line);border-radius:0;width:100%;text-align:left;padding:14px 4px;gap:16px;white-space:normal;overflow-wrap:anywhere}
+.entry b{width:150px}
+.entry .flex{color:var(--muted);font-weight:400}
+@media(max-width:1100px){.online{display:none}.timer{margin-left:auto}nav{margin-left:0}.desk{grid-template-columns:285px 1fr}.details{display:none}.compact{display:flex}.info .details{display:block;position:fixed;right:0;top:72px;bottom:0;width:330px;background:white;box-shadow:-20px 0 80px #18372c20;padding:22px}.threadhead .plain{display:none}}
+@media(max-width:870px){header{gap:10px}nav button{font-size:.83rem;padding:7px}nav svg,.timer span{display:none}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){header{height:105px;flex-wrap:wrap;padding:8px 14px;gap:4px}nav{order:3;width:100%;justify-content:space-between;overflow:auto}nav button{padding:6px;font-size:.8rem}.desk{display:block;height:calc(100dvh - 105px)}.thread,.leads{height:100%}.leads,.list .thread{display:none}.list .leads,.threadhead .plain{display:flex}.info .details{top:105px;width:100%}.threadhead{gap:7px;padding:11px}.threadhead .avatar{display:none}.threadhead h2{font-size:1rem}.msg>div{max-width:88%}#log{padding:14px}.msg p{padding:10px 12px}.msg{gap:6px}footer{padding:9px 12px}.tools button{font-size:.81rem;padding:7px}.grid{grid-template-columns:1fr}.box{padding:14px}.overview h1{font-size:1.25rem}.entry{flex-wrap:wrap;justify-content:start}.entry .flex{order:5;flex-basis:100%}.entry b{width:auto}.overview>.between{flex-wrap:wrap}.overview{padding:20px 12px}.metrics,.grid{gap:9px}}
+header{gap:12px}nav{margin-left:1vw}.save-copy{color:#056b55}@media(max-width:1180px){.online{display:none}.save-copy{margin-left:auto}.timer{margin-left:0}}@media(max-width:960px){.timer span{display:none}nav button{padding-inline:6px}}@media(max-width:740px){header{gap:5px}.timer{padding:7px}.save-copy{padding:7px 10px}}</style></head><body><div id="relay"><p class="pad">Opening Relay… Please enable JavaScript in your browser.</p></div><script id="snapshot" type="application/json">{"id":"clean","row":null}</script><script id="program">(() => {
+  // core/model.mjs
+  var examples = {
+    Compare: "how does this compare|versus monday asana clickup jira|we are considering notion instead|alternative to basecamp|competing product|switching from another tool|better than our current platform",
+    Discount: "give me a discount|can you take percent off|special deal promo code|reduce your price|negotiate the rate|match their offer|waive the fees|cut the quote in half",
+    Budget: "this is too expensive|cost is high|over our budget|cannot afford it|looking for something cheaper|that costs too much|quite pricey for us|money is tight",
+    Hesitant: "still undecided|need more time to think|not sure yet|maybe later|discuss with my boss|need approval|let me sleep on it|on the fence|interested but unsure|check with my team first",
+    Pricing: "how much does it cost|what is the price|how much per seat|annual subscription|monthly billing|pricing plans|what would we pay|quote for premium",
+    Booking: "book a demo|set up a meeting|call me back|schedule a consultation|would like a walkthrough|arrange a callback|reserve a slot",
+    Human: "speak to a human|talk to a real person|connect with sales rep|need help from a specialist|transfer me to an agent",
+    Returning: "i am back|resume where we left off|our previous conversation|remind me what you recommended|last time we spoke",
+    Discovery: "hello there|hi|hey|need a plan|what do you recommend|looking for trello|which tier fits my team|help us choose|we want to organize projects",
+    Trial: "can we try it first|test it out|free trial|trial period|evaluate before paying",
+    Migration: "switching sounds difficult|learning curve|how hard is setup|training everyone|move our data|onboard the team|migration worries|hard to adopt"
+  };
+  var catalog = [
+    { name: "Free", annual: 0, monthly: 0, features: "up to 10 collaborators and 10 boards per Workspace, 250 command runs a month" },
+    { name: "Standard", annual: 5, monthly: 6, features: "unlimited boards, custom fields, advanced checklists and 1,000 command runs a month" },
+    { name: "Premium", annual: 10, monthly: 12.5, features: "Timeline, Calendar, Dashboard and unlimited command runs" },
+    { name: "Enterprise", annual: 17.5, monthly: null, features: "organization-wide permissions, unlimited Workspaces and SSO via included Guard Standard" }
+  ];
+  var useCases = {
+    Tasks: "track tasks|simple task lists|basic kanban|to do list|organize projects|assign work|manage deadlines|due dates|personal planner board|keep track of chores|manage projects|basic boards|project management|simple workflow",
+    Scale: "more boards|unlimited boards|multiple projects|custom fields|advanced checklists|card mirroring|extra fields|store client details|many boards|planner access|add metadata|custom attributes",
+    Visibility: "timeline view|calendar view|dashboards|reporting|gantt style schedule|visualize project schedules|track progress across projects|see deadlines on a calendar|map view|portfolio overview|reports for management|unlimited automation|analytics",
+    Governance: "single sign on|sso|saml|centralized governance|company wide permissions|organization wide controls|user provisioning|enterprise security|unlimited workspaces|restrict attachments|atlassian guard"
+  };
+  var terms = (t) => t.toLowerCase().replace(/['’]/g, "").match(/[a-z]+/g)?.filter((w) => !/^(a|an|and|the|our|of|i|we|my|in|is|it|with|can|for|to|us|your|this|you|are|on|me|please|have|do|would|like|need|want|some|but|that|be|from|at|team)$/.test(w)).map((w) => w.length > 4 ? w.replace(/s$/, "") : w) || [];
+  function vectorize(t, hybrid) {
+    const v = /* @__PURE__ */ new Map();
+    const add = (x, n) => v.set(x, (v.get(x) || 0) + n);
+    const words = terms(t);
+    words.forEach((w, i) => {
+      add(w, 1);
+      if (!hybrid) return;
+      if (i) add(words[i - 1] + " " + w, 0.65);
+      const s = "^" + w + "$";
+      for (let j = 0; j < s.length - 2; j++) add(s.slice(j, j + 3) + "#", 0.28);
+    });
+    return v;
+  }
+  function fit(bank, hybrid = true) {
+    const df = /* @__PURE__ */ new Map(), rows = [];
+    for (const [label, docs] of Object.entries(bank)) for (const sample of docs.split("|")) {
+      const x = vectorize(sample, hybrid);
+      rows.push({ label, x, sample });
+      for (const k of x.keys()) df.set(k, (df.get(k) || 0) + 1);
+    }
+    function normal(x) {
+      let sum = 0;
+      for (const [k, value] of x) {
+        const w = Math.sqrt(value) * (1 + Math.log((1 + rows.length) / (1 + (df.get(k) || 0))));
+        x.set(k, w);
+        sum += w * w;
+      }
+      for (const [k, w] of x) x.set(k, w / Math.sqrt(sum));
+      return x;
+    }
+    rows.forEach((row2) => normal(row2.x));
+    return (text) => {
+      const q = normal(vectorize(text, hybrid)), best = /* @__PURE__ */ new Map();
+      for (const { x, label, sample } of rows) {
+        let score = 0;
+        for (const [key2, w] of x) score += w * (q.get(key2) || 0);
+        const item = best.get(label) || { label, score: 0, sample: "", support: 0 };
+        if (score > item.score) {
+          item.support = item.score;
+          item.score = score;
+          item.sample = sample;
+        } else item.support = Math.max(item.support, score);
+        best.set(label, item);
+      }
+      return [...best.values()].map((r) => ({ ...r, score: Math.min(1, r.score + 0.16 * r.support) })).sort((a, b) => b.score - a.score);
+    };
+  }
+  var classify = fit(examples);
+  var retrieve = fit(useCases);
+  var needs = Object.keys(useCases);
+  function requirements(t) {
+    const out = /* @__PURE__ */ new Set();
+    for (const chunk of t.split(/\s+(?:and|also|plus|but)\s+|[,.;!?]/)) {
+      if (/\b(?:no need|without|don't need|do not need|not interested in)\b/.test(chunk)) continue;
+      const [match] = retrieve(chunk.replace(/\b(?:users?|people|members?|seats?|team|collaborators?)\b/g, ""));
+      if (match.score >= 0.3) out.add(match.label);
+      if (/\b(tasks?|kanban|basic|simple|to-?dos?|deadlines?|due dates?|cards?|boards?|projects?)\b/.test(chunk)) out.add("Tasks");
+      if (/unlimited boards|custom fields?|checklists?|mirroring|\bai\b|planning tools/.test(chunk)) out.add("Scale");
+      if (/timeline|calendar|reporting|dashboard|analytics|unlimited (automation|commands?)|gantt|map view|table view|observers/.test(chunk)) out.add("Visibility");
+      if (/\bsso\b|single sign|saml|governance|provisioning|organi[sz]ation.wide|unlimited workspaces/.test(chunk)) out.add("Governance");
+      for (const [, n, unit] of chunk.matchAll(/(\d+)\s*(boards?|runs?|automations?|commands?)/g)) {
+        if (unit.startsWith("board")) out.add(+n > 10 ? "Scale" : "Tasks");
+        else out.add(+n > 1e3 ? "Visibility" : +n > 250 ? "Scale" : "Tasks");
+      }
+    }
+    return [...out];
+  }
+  function recommend(l) {
+    if (!l.seats || !l.needs.length || l.conflict) return null;
+    return catalog[Math.max(l.seats > 10 ? 1 : 0, ...l.needs.map((n) => needs.indexOf(n)))];
+  }
+  var usd = (n) => "$" + Number(n.toFixed(2)).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  function quote(plan, n = 1) {
+    if (!plan.annual) return "Free costs $0.";
+    if (!plan.monthly) return "Enterprise starts with a reference rate of " + usd(plan.annual) + "/user/month billed annually. Sales must confirm eligibility and volume pricing.";
+    return plan.name + " is " + usd(plan.annual) + "/user/month billed annually (" + usd(12 * n * plan.annual) + "/year for " + n + "), or " + usd(plan.monthly) + "/user monthly (" + usd(n * plan.monthly) + "/month).";
+  }
+
+  // core/agent.mjs
+  var hour = 36e5;
+  var day = 24 * hour;
+  var dateKey = (t) => new Date(t + 5.5 * hour).toISOString().slice(0, 10);
+  var format = (t) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " IST";
+  function slots(leads, now) {
+    const list2 = [];
+    for (let i = 1; list2.length < 4; i++) {
+      const d = Date.parse(dateKey(now + i * day));
+      if ([0, 6].includes(new Date(d).getUTCDay())) continue;
+      for (const h of [5.5, 9.5]) {
+        const at = d + h * hour;
+        if (!leads.some((l) => l.booking === at)) list2.push(at);
+      }
+    }
+    return list2.slice(0, 4);
+  }
+  function post(l, role, text, at, extra = {}) {
+    l.messages.push({ role, text, at, ...extra });
+    l.updated = at;
+  }
+  function create(name, company, channel, now) {
+    const l = {
+      id: crypto.randomUUID(),
+      name,
+      company,
+      channel,
+      created: now,
+      seats: null,
+      needs: [],
+      plan: null,
+      intent: "Discovery",
+      objections: [],
+      stage: "New",
+      due: null,
+      attempts: 0,
+      messages: [],
+      unknown: 0
+    };
+    post(l, "Relay", "Hi " + name.split(" ")[0] + "! I can help you pick a Trello plan. How many people will use it, and what do you need to manage?", now);
+    return l;
+  }
+  function next(l) {
+    if (l.stage === "Opted out") return "Suppress all outreach";
+    if (l.stage === "Lost") return "Closed \xB7 " + l.reason;
+    if (l.stage === "Handoff") return "Specialist review \xB7 " + l.reason;
+    if (l.booking) return "Discovery call \xB7 " + format(l.booking);
+    if (l.conflict) return "Confirm a single team size";
+    if (l.due) return l.channel + " follow-up \xB7 " + format(l.due);
+    if (!l.seats) return "Confirm team size";
+    if (!l.needs.length) return "Identify a required feature";
+    return l.channel === "Off" ? "Await inbound reply" : "Offer a discovery call";
+  }
+  function escalate(l, reason) {
+    Object.assign(l, { stage: "Handoff", reason, due: null });
+    return "I\u2019ve put this conversation in the specialist queue with your requirements. Automated follow-ups are paused.";
+  }
+  function schedule(l, now) {
+    l.due = null;
+    if (l.channel === "Off" || l.conflict || l.booking || !l.turns || ["Handoff", "Opted out", "Lost"].includes(l.stage)) return;
+    if (!l.plan && !l.objections.length) return;
+    if (l.attempts >= 2) return;
+    l.due = now + (l.attempts ? 72 : l.intent === "Hesitant" ? 48 : 24) * hour;
+  }
+  function nudge(l, now) {
+    if (!l.due || l.due > now) return;
+    l.due = null;
+    if (l.channel === "Off" || l.booking || l.conflict || ["Opted out", "Lost", "Handoff"].includes(l.stage)) return;
+    if (l.attempts >= 2) {
+      l.stage = "Lost";
+      l.reason = "No reply";
+      return;
+    }
+    const focus = l.objections.at(-1);
+    const question = focus === "Budget" || focus === "Discount" ? "Would a monthly versus annual cost breakdown help?" : focus === "Compare" ? "Which workflow should we compare with your other option?" : l.plan ? "Would you like to walk through " + l.plan + " together?" : "Can we narrow down the features you need?";
+    const topic = l.plan ? l.plan + " for " + l.seats + " people" : "your Trello plans";
+    post(l, "Relay", "Hi " + l.name.split(" ")[0] + ", following up on " + topic + ". " + question + (l.attempts ? " This is my last reminder." : " Reply STOP to opt out."), now, { delivery: l.channel });
+    l.attempts++;
+    l.due = now + 72 * hour;
+  }
+  function numbers(t) {
+    const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+    t = t.replace(new RegExp("\\b(" + words.join("|") + ")\\b", "g"), (m) => words.indexOf(m));
+    const nums = [];
+    const corrected = t.match(/^(?:actually|correction|confirm|now|make that)[,: ]+(\d{1,5})[.! ]*$/);
+    if (corrected) return [+corrected[1]];
+    for (const pattern of [
+      /\b(\d{1,5})[ -]*(?:people|employees?|staff|members?|seats?|persons?|users?|ppl|collaborators?|designers?|developers?|engineers?|agents?|of us|teammates?|team members?)\b/g,
+      /(?:team (?:of|size(?: is)?)|we(?: are|'re| have)|there are|for|^)\s*[:=]?\s*(\d{1,5})\b(?!\s*(?:boards?|%|dollars?|runs?|days?|months?|projects?|commands?|automations?))/g,
+      /\b(\d+)\s*(?:or|to|-)\s*\d+\s*(?:people|seats|users|members)\b/g
+    ]) {
+      for (const m of t.matchAll(pattern)) nums.push(+m[1]);
+    }
+    if (/just me|only me|myself|solo|on my own/.test(t)) nums.push(1);
+    return [...new Set(nums)];
+  }
+  function respond(l, input, now, fail2 = false) {
+    const start = performance.now();
+    const t = input.toLowerCase().replace(/’/g, "'").trim();
+    const reply = [];
+    post(l, "Customer", input, now);
+    l.turns = (l.turns || 0) + 1;
+    l.due = null;
+    l.attempts = 0;
+    function finish(message) {
+      if (message) reply.push(message);
+      const ms = Math.max(0, performance.now() - start);
+      post(l, "Relay", reply.join(" "), now, { ms, intent: l.intent, failed: l.intent === "Failure", uncertain: l.intent === "Clarify" });
+    }
+    if (/\b(stop|unsubscribe|opt out|opt-out|remove me|leave me alone|do not contact|don't contact|no (?:more|further) (?:messages?|contact|communications?|emails?|calls?|follow)|never (?:call|contact|message)|do not (?:email|call|message|follow)|don't (?:email|call|message|follow))\b/.test(t)) {
+      Object.assign(l, { stage: "Opted out", channel: "Off", reason: "Opt-out", intent: "Opt-out", booking: null });
+      return finish("You\u2019re opted out. I\u2019ve cancelled any upcoming callback and stopped all follow-ups.");
+    }
+    if (l.stage === "Opted out") throw Error("Contact has opted out.");
+    if (/cancel (?:the |my |our )?(?:call|demo|booking|meeting)/.test(t)) {
+      Object.assign(l, { booking: null, channel: "Off", stage: l.plan ? "Qualified" : "Engaged", intent: "Cancel" });
+      return finish("There\u2019s no active booking now. Reminders are off.");
+    }
+    if (/not interested|no thanks|went with|chose another|decided against|won't proceed|not proceeding/.test(t)) {
+      Object.assign(l, { intent: "Decline", stage: "Lost", reason: l.objections.at(-1) || "Declined", booking: null });
+      return finish("Thanks for letting me know. I\u2019ll close this enquiry and stop reminders.");
+    }
+    if (l.stage === "Handoff") return finish("Your message has been added to the specialist\u2019s queue.");
+    let ranked, features;
+    try {
+      if (fail2) throw Error("Simulated outage");
+      ranked = classify(t);
+      features = requirements(t);
+    } catch {
+      l.intent = "Failure";
+      l.errors = (l.errors || 0) + 1;
+      if (l.errors >= 2) return finish(escalate(l, "Repeated inference failure"));
+      return finish("I couldn\u2019t interpret that message. I\u2019ve saved it without changing your plan or booking. Please retry, or ask for a specialist.");
+    }
+    l.errors = 0;
+    const top = ranked[0];
+    const intent = top.score >= 0.27 ? top.label : "Clarify";
+    l.match = { ...top, score: +top.score.toFixed(2) };
+    const has = (label, rx) => rx.test(t) || intent === label;
+    const intents = [];
+    if (has("Discount", /discount|% ?off|promo code|coupon/)) intents.push("Discount");
+    if (has("Compare", /\b(asana|notion|jira|clickup|monday|basecamp|competitor|vs|versus)\b/) && !/compare (?:trello |the )?(?:plans|premium|standard|free)/.test(t)) intents.push("Compare");
+    if (has("Budget", /expensive|cheaper|afford|too much|over budget/)) intents.push("Budget");
+    if (has("Hesitant", /undecided|think about|not sure|unsure|maybe later/)) intents.push("Hesitant");
+    if (intent === "Migration") intents.push(intent);
+    const seats = numbers(t);
+    if (seats.length > 1 || seats.includes(0) || seats.length && l.seats && seats[0] !== l.seats && !l.conflict && !/actually|correction|instead|now|changed|update|confirm/.test(t)) {
+      l.conflict = true;
+    } else if (seats.length === 1) {
+      l.seats = seats[0];
+      l.conflict = false;
+    }
+    if (/instead|only need|forget|no longer need/.test(t) && features.length) l.needs = [];
+    l.needs = [.../* @__PURE__ */ new Set([...l.needs, ...features])];
+    const plan = recommend(l);
+    l.plan = plan?.name || null;
+    if (plan) l.qualifiedAt ??= now;
+    l.stage = l.booking ? "Booked" : plan ? "Qualified" : "Engaged";
+    const wantsCall = has("Booking", /\b(book|schedule|callback|call me|demo|walkthrough)\b/) && !/don't|do not|no call|no demo|not ready/.test(t);
+    const named = catalog.filter((p) => new RegExp("\\b" + p.name.toLowerCase() + "\\b").test(t));
+    const pricing = has("Pricing", /pric|cost|how much|quote|per month|billed|annual|monthly/);
+    l.intent = intents[0] || (wantsCall ? "Booking" : pricing ? "Pricing" : features.length || seats.length || named.length ? "Discovery" : intent);
+    l.objections = [.../* @__PURE__ */ new Set([...l.objections, ...intents])];
+    if (has("Human", /\b(human|specialist|sales rep|real person|sales team)\b/) || /legal|contract|compliance|hipaa|gdpr/.test(t)) {
+      l.intent = "Human";
+      return finish(escalate(l, "Customer request or policy review"));
+    }
+    if (l.conflict) return finish("I found conflicting team sizes. What is the final number of billable members? Please send one number so I can calculate the right price.");
+    if (intent === "Returning" || /\b(back|last time|previously)\b/.test(t)) reply.push("Welcome back, " + l.name.split(" ")[0] + "." + (l.seats ? " I have " + l.seats + " people on file." : ""));
+    if (intents.includes("Discount")) {
+      reply.push("I can\u2019t approve a custom discount. Trello lists education and nonprofit programs subject to eligibility.");
+      l.discountRequests = (l.discountRequests || 0) + 1;
+      if (l.discountRequests > 1) return finish(escalate(l, "Discount exception"));
+    }
+    if (intents.includes("Compare")) {
+      const tool = t.match(/asana|notion|jira|clickup|monday|basecamp/i)?.[0] || "the alternative";
+      reply.push("Try the same project in Trello and " + tool + ". Compare setup time, how easily you can see blocked work and the full seat cost. I can verify only Trello\u2019s pricing.");
+    }
+    if (intents.includes("Migration")) reply.push("Pilot one project on a single board with a few teammates before moving the rest. What would be hardest to move?");
+    if (intents.includes("Hesitant")) reply.push("Take your time. Try a small project with your team before committing.");
+    if (intent === "Trial" || /\btrial\b/.test(t)) reply.push("Trello offers a Premium trial for your Workspace. Check the current terms on the pricing page.");
+    if (intents.includes("Budget")) reply.push(plan?.monthly ? "Annual billing saves " + usd((plan.monthly - plan.annual) * 12 * l.seats) + " per year versus twelve monthly payments. Which features could you drop?" : "What budget are you aiming for? Free can work within the collaborator and board limits.");
+    if (/compare plans|all (?:the )?(?:plans|prices)|pricing tiers/.test(t) || pricing && !plan && !named.length) {
+      reply.push(catalog.map((p) => p.name + " " + usd(p.annual)).join(", ") + " per user/month on annual billing. Enterprise is indicative.");
+    } else for (const p of named) {
+      if (plan === p || p.name === "Free" && /free trial/.test(t)) continue;
+      reply.push(quote(p, l.seats || 1) + " It includes " + p.features + ".");
+    }
+    if (l.intent === "Clarify" && !reply.length && !/^(hi|hello|hey|ok|yes|thanks|thank you)\b/.test(t)) {
+      if (++l.unknown >= 2) return finish(escalate(l, "Unresolved question"));
+      return finish("I\u2019m unsure about that. Can you rephrase it as a Trello feature or pricing question, or ask for a human?");
+    }
+    l.unknown = 0;
+    if (plan) {
+      reply.push("For " + l.seats + " at " + l.company + ", I recommend " + plan.name + " for " + plan.features + ".");
+      if (!intents.includes("Hesitant") || pricing) reply.push(quote(plan, l.seats));
+    }
+    if (l.booking) return finish("Your call is booked for " + format(l.booking) + ".");
+    schedule(l, now);
+    if (!l.seats) return finish("How many billable members should I include?");
+    if (!l.needs.length) return finish("Do you need basic tasks, unlimited boards, reporting views or company-wide controls?");
+    if (intents.includes("Hesitant")) return finish(l.due ? "I\u2019ll check in via " + l.channel + " in two days. Reply STOP to opt out." : "I\u2019ll wait for you to get back in touch.");
+    if (wantsCall || !intents.length) return finish(wantsCall ? "Choose an available time below and confirm it to reserve a 20-minute discovery call." : "Would you like a 20-minute discovery call to test the fit?");
+    if (intents.includes("Compare")) return finish("Which feature matters most in that comparison?");
+    return finish(intents.includes("Discount") ? "Would you like a specialist to review eligibility?" : "");
+  }
+
+  // core/desk.mjs
+  function counts(arr) {
+    const total = {};
+    for (const s of arr.filter(Boolean)) total[s] = (total[s] || 0) + 1;
+    return Object.fromEntries(Object.entries(total).sort((a, b) => b[1] - a[1]));
+  }
+  function report(d, at) {
+    const leads = d.leads, n = leads.length, messages = leads.flatMap((l) => l.messages);
+    const replies = messages.filter((m) => m.ms != null);
+    const times = replies.map((m) => m.ms).sort((a, b) => a - b);
+    const stages = counts(leads.map((l) => l.stage));
+    const booked = leads.filter((l) => l.booking).length;
+    const engaged = leads.filter((l) => l.turns).length;
+    const qualified = leads.filter((l) => l.qualifiedAt).length;
+    const plans = counts(leads.map((l) => l.plan));
+    const objections = counts(leads.flatMap((l) => l.objections));
+    const losses = counts(leads.filter((l) => ["Lost", "Opted out"].includes(l.stage)).map((l) => l.reason));
+    const recent = messages.filter((m) => m.at > at - day && m.at <= at);
+    const flags = replies.filter((m) => m.failed || m.uncertain || m.bad).length;
+    const actions = [];
+    if (stages.Handoff) actions.push("Review " + stages.Handoff + " specialist case(s) before any new outreach.");
+    const [block, count] = Object.entries(objections)[0] || [];
+    if (count) actions.push(block + " came up with " + count + " lead(s). " + {
+      Budget: "Show annual savings and confirm which features are essential.",
+      Compare: "Offer a side-by-side workflow pilot.",
+      Discount: "Check eligibility before discussing concessions.",
+      Migration: "Offer a single-board pilot.",
+      Hesitant: "Prepare a short trial checklist for decision makers."
+    }[block]);
+    const waiting = leads.filter((l) => l.plan && !l.booking && l.stage === "Qualified").length;
+    if (waiting) actions.push(waiting + " qualified lead(s) have no booking. Test a shorter call invitation on the next inbound turn.");
+    if (flags) actions.push("Audit " + flags + " flagged turn(s) in Quality and add missed phrases to the regression set.");
+    if (!actions.length) actions.push("Collect more discovery conversations before adjusting the pitch.");
+    return {
+      at,
+      n,
+      engaged,
+      qualified,
+      booked,
+      rate: n ? +(booked / n * 100).toFixed(1) : 0,
+      stages,
+      plans,
+      objections,
+      losses,
+      pending: leads.filter((l) => l.due && l.attempts < 2).length,
+      turns: replies.length,
+      flags,
+      failures: replies.filter((m) => m.failed).length,
+      p95: +(times[Math.ceil(times.length * 0.95) - 1] || 0).toFixed(2),
+      traffic: recent.filter((m) => m.role === "Customer").length,
+      sent: recent.filter((m) => m.delivery).length,
+      newBookings: recent.filter((m) => m.reservation).length,
+      actions,
+      summaries: leads.map((l) => ({ name: l.name, plan: l.plan, stage: l.stage, intent: l.intent, next: next(l) }))
+    };
+  }
+  function digest(r) {
+    return [
+      "RELAY   /   MANAGEMENT BRIEF    \xB7    " + format(r.at) + "    \xB7    Synthetic data",
+      "",
+      "Last 24 hours",
+      "" + r.traffic + " inbound messages, " + r.sent + " reminders delivered, " + r.newBookings + " reservations created.",
+      "",
+      "Pipeline at close",
+      r.n + " leads, " + r.engaged + " engaged, " + r.qualified + " ever qualified, " + r.booked + " bookings on file (" + r.rate + "%).",
+      ...["plans", "objections", "losses"].map((k) => k.toUpperCase() + "   " + (Object.entries(r[k]).map(([s, n]) => s + " " + n).join("  /  ") || "None")),
+      "",
+      "Agent performance",
+      r.turns + " responses, " + r.failures + " inference failures, " + r.flags + " review flags, p95 " + r.p95 + " ms (in-process).",
+      "Local inference API spend $0. Hosting and operator time excluded.",
+      "",
+      "Recommended actions",
+      ...r.actions.map((a) => "- " + a),
+      "",
+      "Lead details",
+      ...r.summaries.map((l) => [l.name, l.plan || "Open", l.intent, l.stage, l.next].join("  |  "))
+    ].join("\n");
+  }
+  function reserve(d, l, at, now) {
+    if (!l.plan || l.stage !== "Qualified" || l.booking || !slots(d.leads, now).includes(at)) throw Error("Booking unavailable. Refresh and pick a qualified lead and an open slot.");
+    Object.assign(l, { booking: at, stage: "Booked", due: null, intent: "Booking" });
+    post(l, "Relay", "Confirmed for " + format(at) + ". We\u2019ll review " + l.plan + " for " + l.seats + " people during the 20-minute discovery call. This is a simulation.", now, { reservation: true });
+  }
+  function seed(now) {
+    const d = { leads: [], reports: [], offset: 0, lastReport: now };
+    const add = (name, company, channel, minutes, ...turns) => {
+      const at = now - minutes * 6e4;
+      const l = create(name, company, channel, at);
+      turns.forEach((t, i) => respond(l, t, at + (i + 1) * 3e4));
+      d.leads.push(l);
+      return l;
+    };
+    add("Maya Patel", "Forma Studio", "Chat", 6, "We\u2019re 14 designers. We need a timeline for client projects.", "I\u2019m interested but need time to think.");
+    add("Ethan Cole", "Arc Labs", "Inbox", 23, "We have 18 users and need custom fields.", "How does this compare with Asana?");
+    const b = add("Priya Nair", "Bloom Works", "Off", 47, "8 people need dashboard reporting", "Book a demo");
+    reserve(d, b, slots(d.leads, now)[0], now - 44 * 6e4);
+    add("Noah Kim", "Orbit Systems", "Off", 85, "We have 60 seats and need SSO.", "Can I speak to a human?");
+    add("Leah Morgan", "Field Notes", "Chat", 145, "For 5 people, just simple tasks.", "What is the monthly price?");
+    add("Sam Rivera", "Northline", "Inbox", 190, "25 users need unlimited boards.", "Give me 30% off");
+    add("Ira Das", "Kite Media", "Off", 290, "We need timelines for 40 people.", "It's too expensive", "No thanks");
+    add("Zoe Chen", "Parcel", "Off", 340, "We\u2019re considering Trello");
+    d.reports.push(report(d, now));
+    return d;
+  }
+  function tick(d, now) {
+    let at = Date.parse(dateKey(now)) + 3.5 * hour;
+    if (at > now) at -= day;
+    let changed = false;
+    const drain = (t) => {
+      for (const l of d.leads) while (l.due && l.due <= t) {
+        nudge(l, l.due);
+        changed = true;
+      }
+    };
+    for (let t = at - 29 * day; t <= at; t += day) if (t > d.lastReport) {
+      drain(t);
+      d.reports.unshift(report(d, t));
+      d.lastReport = t;
+      changed = true;
+      d.reports = d.reports.slice(0, 30);
+    }
+    drain(now);
+    return changed;
+  }
+  function clean(value, len) {
+    if (typeof value !== "string" || !value.trim() || value.length > len) throw Error("Check the text and length.");
+    return value.trim();
+  }
+  function apply(d, a, real) {
+    const now = real + d.offset;
+    tick(d, now);
+    const l = d.leads.find((x) => x.id === a.id);
+    if (a.type === "advance") {
+      if (![24, 48, 72].includes(a.hours)) throw Error("Invalid time step");
+      d.offset += a.hours * hour;
+      tick(d, real + d.offset);
+      return;
+    }
+    if (a.type === "create") {
+      if (!["Off", "Chat", "Inbox"].includes(a.channel)) throw Error("Choose a channel");
+      d.leads.unshift(create(clean(a.name, 45), clean(a.company, 55), a.channel, now));
+      return;
+    }
+    if (!l) throw Error("Lead not found");
+    if (a.type === "flag") {
+      const m = l.messages[a.index];
+      if (m?.ms == null) throw Error("Select a reply");
+      m.bad = !m.bad;
+      return;
+    }
+    if (l.stage === "Opted out") throw Error("This lead has opted out");
+    switch (a.type) {
+      case "chat":
+        respond(l, clean(a.text, 600), now, a.fail === true);
+        break;
+      case "channel":
+        if (!["Off", "Chat", "Inbox"].includes(a.channel)) throw Error("Unknown channel");
+        l.channel = a.channel;
+        schedule(l, now);
+        break;
+      case "book":
+        reserve(d, l, a.at, now);
+        break;
+      case "resolve":
+        if (l.stage !== "Handoff") throw Error("No handoff pending");
+        post(l, "Specialist", clean(a.text, 600), now);
+        l.stage = l.booking ? "Booked" : l.plan ? "Qualified" : "Engaged";
+        l.reason = null;
+        l.errors = 0;
+        l.unknown = 0;
+        break;
+      default:
+        throw Error("Unknown action");
+    }
+  }
+  function view(d, real) {
+    const now = real + d.offset;
+    return {
+      ...d,
+      now,
+      catalog,
+      slots: slots(d.leads, now),
+      stats: report(d, now),
+      leads: d.leads.map((l) => ({ ...l, next: l.attempts >= 2 && l.due ? "Close if no response \xB7 " + format(l.due) : next(l) })),
+      reports: d.reports.map((r) => ({ at: r.at, body: digest(r) }))
+    };
+  }
+
+  // core/api.mjs
+  async function api(request2, store2) {
+    const real = Date.now(), headers = { "cache-control": "no-store" };
+    try {
+      const write = request2.method === "POST";
+      if (write && !request2.headers.get("content-type")?.startsWith("application/json")) throw Error("Expected JSON");
+      const raw = write ? await request2.text() : "";
+      if (raw.length > 4096) throw Error("Message is too large");
+      const action = write ? JSON.parse(raw) : null;
+      for (let i = 0; i < 4; i++) {
+        const row2 = await store2.read();
+        const data2 = row2 ? JSON.parse(row2.payload) : seed(real);
+        const changed = tick(data2, real + data2.offset);
+        if (action && action.type !== "tick") apply(data2, action, real);
+        if (!row2 || changed || action && action.type !== "tick") {
+          const payload = JSON.stringify(data2);
+          if (payload.length > 14e5) throw Error("Demo storage limit reached");
+          if (!await store2.save(row2?.revision ?? 0, payload)) continue;
+        }
+        return Response.json(view(data2, real), { headers });
+      }
+      throw Error("The desk is busy. Refresh and retry.");
+    } catch (e) {
+      return Response.json({ error: e.message }, { status: 400, headers });
+    }
+  }
+
+  // portable/browser.mjs
+  var snapshot = JSON.parse(document.getElementById("snapshot").textContent);
+  var key = "relay.portable.v1:" + snapshot.id + ":" + location.pathname;
+  var memory = snapshot.row;
+  var persistent = true;
+  var store = {
+    read() {
+      if (persistent) {
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved) memory = JSON.parse(saved);
+        } catch {
+          persistent = false;
+        }
+      }
+      return memory;
+    },
+    save(revision, payload) {
+      if ((this.read()?.revision ?? 0) !== revision) return false;
+      memory = { revision: revision + 1, payload };
+      if (persistent) {
+        try {
+          localStorage.setItem(key, JSON.stringify(memory));
+        } catch {
+          persistent = false;
+        }
+      }
+      return true;
+    }
+  };
+  function copyHTML() {
+    const state = { id: crypto.randomUUID(), row: store.read() };
+    const json = JSON.stringify(state).replace(/</g, "\\u003c");
+    const script = document.getElementById("program").textContent;
+    const end = "<\/script>";
+    return '<!doctype html><html lang="en">' + document.head.outerHTML + '<body><div id="relay"></div><script id="snapshot" type="application/json">' + json + end + '<script id="program">' + script + end + "</body></html>";
+  }
+  globalThis.relayPortable = {
+    get persistent() {
+      return persistent;
+    },
+    request(action) {
+      const opts = action ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(action) } : {};
+      return api(new Request("https://relay.invalid/api/desk", opts), store);
+    },
+    download() {
+      const blob = new Blob([copyHTML()], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Relay-" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 19).replaceAll(":", "-") + ".html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+    }
+  };
+
+  // public/desk.js
+  var app = document.querySelector("#relay");
+  var portable = globalThis.relayPortable;
+  var icons = {
+    Conversations: "M21 11a9 9 0 0 1-12 8.5L3 21l1.4-5.8A9 9 0 1 1 21 11Z M8 9h8M8 13h5",
+    "Follow-ups": "M4 5h16v16H4zM8 2v6m8-6v6M4 11h16m-12 5 2 2 5-5",
+    Insights: "M4 20V9m7 11V4m7 16v-7",
+    Quality: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6",
+    clock: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2",
+    search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 5 5",
+    plus: "M12 4v16M4 12h16",
+    close: "M6 6l12 12M18 6 6 18",
+    send: "m3 3 18 9-18 9 3-9Zm3 9h15",
+    flag: "M5 22V3m0 1c6-5 8 5 15 0v10c-7 5-9-5-15 0",
+    person: "M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 21a9 7 0 0 1 18 0",
+    report: "M5 3h10l4 4v14H5ZM9 12h6m-6 4h4M14 3v5h5",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    spark: "M11 3c1 7 2 8 9 9-7 1-8 2-9 9-1-7-2-8-9-9 7-1 8-2 9-9Zm8-2v5m-2-2h5"
+  };
+  var icon = (k) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+  var esc = (x) => String(x ?? "").replace(/[&<>"']/g, (s) => `&#${s.charCodeAt(0)};`);
+  var button = (label, action, cls = "", title = "") => `<button type="button" class="${cls}" data-act="${action}" ${title ? `title="${title}" aria-label="${title}"` : ""}>${label}</button>`;
+  var date = (at, opts = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) => new Date(at).toLocaleString("en-IN", { ...opts, timeZone: "Asia/Kolkata" });
+  var age = (at) => {
+    const m = Math.max(0, Math.floor((data.now - at) / 6e4));
+    return m < 1 ? "Now" : m < 60 ? m + "m" : m < 1440 ? Math.floor(m / 60) + "h" : Math.floor(m / 1440) + "d";
+  };
+  var avatar = (l) => `<span class="avatar a${l.name.charCodeAt(0) % 6}">${esc(l.name.split(/\s+/).slice(0, 2).map((s) => s[0]).join("").toUpperCase())}</span>`;
+  var tag = (s) => `<span class="tag ${s.split(" ")[0]}">${esc(s)}</span>`;
+  var row = (k, v) => `<div class="row"><span>${k}</span><strong>${v}</strong></div>`;
+  var channels = (c) => `<select name="channel" aria-label="Follow-up permission">${["Off", "Chat", "Inbox"].map((x) => `<option ${c === x ? "selected" : ""} value="${x}">${x === "Off" ? "No reminders" : x === "Chat" ? "Chat reminders" : "Demo inbox"}</option>`).join("")}</select>`;
+  var tabs = ["Conversations", "Follow-ups", "Insights", "Quality"];
+  var data;
+  var selected;
+  var page = tabs[0];
+  var filter = "";
+  var busy = false;
+  var fail = false;
+  var mobile = "";
+  var drafts = {};
+  var lead = () => data.leads.find((l) => l.id === selected);
+  var modal = document.createElement("dialog");
+  document.body.appendChild(modal);
+  function dialog(title, html) {
+    modal.innerHTML = `<div class="between"><h2>${title}</h2>${button(icon("close"), "close", "plain", "Close")}</div>${html}`;
+    if (!modal.open) modal.showModal();
+  }
+  function toast(s) {
+    const b = document.createElement("div");
+    b.className = "toast";
+    b.textContent = s;
+    b.role = "alert";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 4e3);
+  }
+  async function request(a = null, silent = false) {
+    if (busy) return;
+    busy = true;
+    try {
+      const r = portable ? await portable.request(a) : await fetch("/api/desk", a ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(a) } : { cache: "no-store" });
+      const x = await r.json();
+      if (!r.ok) throw Error(x.error);
+      const changed = !data || x.stats.turns !== data.stats.turns || x.n !== data.n || x.reports[0].at !== data.reports[0].at || x.leads.some((l, i) => l.updated !== data.leads[i]?.updated || l.stage !== data.leads[i]?.stage || l.channel !== data.leads[i]?.channel);
+      data = x;
+      if (silent && !changed) return;
+      if (a?.type === "create") {
+        selected = x.leads[0].id;
+        page = tabs[0];
+        filter = "";
+        mobile = "chat";
+      }
+      if (a?.type === "chat") {
+        fail = false;
+        delete drafts[selected];
+      }
+      if (!lead()) selected = x.leads[0].id;
+      if (!silent) modal.close();
+      render();
+      if (a?.type === "chat") document.querySelector("textarea")?.focus();
+      if (a?.type === "advance") toast("Advanced " + a.hours + " hours \xB7 Reports updated");
+    } catch (e) {
+      if (!data) app.innerHTML = '<div class="pad">Could not load sales desk. ' + button("Retry", "reload") + "</div>";
+      toast(e.message);
+    } finally {
+      busy = false;
+    }
+  }
+  function list() {
+    return data.leads.filter((l) => [l.name, l.company, l.stage, l.plan].join(" ").toLowerCase().includes(filter.toLowerCase())).map((l) => `<button class="lead ${l.id === selected ? "active" : ""}" data-act="lead:${l.id}">${avatar(l)}<div class="flex"><div class="between"><b>${esc(l.name)}</b><small>${age(l.updated)}</small></div><div class="between"><span>${esc(l.company)}</span>${tag(l.stage)}</div></div></button>`).join("") || '<p class="pad">No matching leads.</p>';
+  }
+  function chat(l) {
+    const book = l.stage === "Qualified";
+    const locked = l.stage === "Opted out";
+    return `<main class="desk ${mobile}">
+ <aside class="leads"><div class="pad"><div class="between"><h2>Leads <small>${data.leads.length}</small></h2>${button(icon("plus") + " New lead", "new", "primary")}</div><label class="search">${icon("search")}<input id="filter" name="filter" value="${esc(filter)}" placeholder="Search leads" aria-label="Search leads"></label></div><section id="list">${list()}</section></aside>
+ <section class="thread"><div class="threadhead">${button(icon("menu"), "list", "plain compact", "Show leads")}${avatar(l)}<div class="flex"><h2>${esc(l.name)}</h2><span>${esc(l.company)} \xB7 Web chat</span></div>${tag(l.stage)}${button(icon("person"), "details", "compact", "Lead details")}</div>
+ <article id="log" aria-live="polite"><div class="divider">Conversation started \xB7 ${date(l.created, { month: "short", day: "numeric" })}</div>
+ ${l.messages.map((m, i) => `<section class="msg ${m.role === "Customer" ? "customer" : ""}">${m.role === "Customer" ? avatar(l) : m.role === "Relay" ? '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMwODY5NTUiLz48cGF0aCBkPSJNOCAyMyAxOSA5aDEyTDIwIDIzWm0wIDggNS02aDEwbDktMTF2OWwtNyA4WiIgZmlsbD0iI2FkZjJjZCIvPjwvc3ZnPg0K" width="30" height="30" alt="">' : icon("person")}<div><div class="stamp">${m.role === "Customer" ? esc(l.name.split(" ")[0]) : m.role === "Relay" ? "Relay AI" : "Specialist"} ${m.delivery ? ` \xB7 ${m.delivery} reminder` : ""}<small>${date(m.at, { hour: "numeric", minute: "2-digit" })}</small>${m.ms != null ? button(icon("flag"), "flag:" + i, "flag " + (m.bad ? "bad" : ""), m.bad ? "Unflag response" : "Flag for review") : ""}</div><p>${esc(m.text)}</p></div></section>`).join("")}</article>
+ <footer><div class="tools">${book ? button(icon("Follow-ups") + " Book call", "book", "soft") : ""}${l.stage === "Handoff" ? button("Specialist reply", "resolve", "soft") : ""}${!locked ? button("Test scenarios", "cases") : ""}${button("Plan guide", "plans")}</div>
+ ${locked ? "<p>Contact suppressed. No further communication.</p>" : `<form id="chat"><textarea rows="2" maxlength="600" required placeholder="Type as ${esc(l.name.split(" ")[0])}\u2026" aria-label="Customer message">${esc(drafts[l.id])}</textarea><div class="between"><small>${fail ? "Model failure armed for this turn" : "Customer simulator \xB7 Synthetic data only"}</small><button class="primary" aria-label="Send message">${icon("send")} Send</button></div></form>`}</footer></section>
+ ${details(l)}</main>`;
+  }
+  function details(l) {
+    const p = data.catalog.find((x) => x.name === l.plan);
+    return `<aside class="details"><div class="between"><h2>Lead insights</h2>${button(icon("close"), "back", "plain compact", "Back to chat")}</div>
+ <div class="summary"><div class="label">${icon("spark")} Recommended plan</div><h1>${p ? "Trello " + p.name : "Discovering needs"}</h1>
+ ${p ? `<b>$${p.annual}</b> / user / month <small>\xB7 annual billing</small><hr>${p.name === "Enterprise" ? "Volume pricing needs review" : `$${(p.annual * l.seats * 12).toLocaleString("en-US")} per year for ${l.seats} seats`}` : "Waiting for team size and workflow."}</div>
+ <h3>Qualification</h3>${row("Team size", l.conflict ? "Conflicting" : l.seats ? l.seats + " people" : "Unknown")}${row("Needs", l.needs.join(", ") || "Unknown")}${row("Intent", l.intent)}${row("Objections", l.objections.join(", ") || "None")}
+ <hr><h3>Next step</h3><p class="next">${icon("clock")}${esc(l.next)}</p>
+ ${l.stage !== "Opted out" ? `<label class="pref">Follow-up permission${channels(l.channel)}</label><small>Only change with customer consent. Both channels stay in this demo.</small>` : ""}
+ <hr>${button(icon("report") + " Interaction summary", "summary", "wide")}</aside>`;
+  }
+  function chart(title, counts2) {
+    const max = Math.max(...Object.values(counts2), 1);
+    return `<div class="box"><h3>${title}</h3>${Object.entries(counts2).map(([k, n]) => `${row(esc(k), n)}<div class="track"><i style="width:${n / max * 100}%"></i></div>`).join("") || "<p>No records yet.</p>"}</div>`;
+  }
+  function metrics(values) {
+    return `<section class="metrics">${Object.entries(values).map(([k, n]) => `<div class="box"><span>${k}</span><h1>${n}</h1></div>`).join("")}</section>`;
+  }
+  function leadRow(l, label) {
+    return `<button class="entry" data-act="lead:${l.id}">${avatar(l)}<b>${esc(l.name)}</b><span class="flex">${esc(label)}</span>${tag(l.stage)}</button>`;
+  }
+  function overview() {
+    const r = data.stats, ls = data.leads;
+    const title = (t) => `<div class="between"><h1>${page}</h1>${t}</div>`;
+    if (page === "Insights") return title(button(icon("report") + " Management reports", "reports", "primary")) + metrics({ "Total leads": r.n, "Ever qualified": r.qualified, "Calls booked": r.booked, "Booking rate": r.rate + "%" }) + `<div class="grid">${chart("Sales funnel", { Leads: r.n, Engaged: r.engaged, Qualified: r.qualified, Booked: r.booked })}${chart("Recommended plans", r.plans)}${chart("Objections", r.objections)}${chart("Reasons for loss", r.losses)}</div><div class="box"><h3>Recommended actions</h3>${r.actions.map((a) => `<p>${esc(a)}</p>`).join("")}</div><div class="box"><h3>All leads</h3>${ls.map((l) => leadRow(l, (l.plan || "No plan") + " \xB7 " + l.intent + " \xB7 " + l.next)).join("")}</div>`;
+    if (page === "Quality") {
+      const issues = ls.flatMap((l) => l.messages.flatMap((m, i) => m.bad || m.failed || m.uncertain ? [leadRow(l, (m.bad ? "Flagged" : m.failed ? "Failure" : "Uncertain") + " \xB7 " + l.messages[i - 1]?.text)] : []));
+      return title(button("Test scenarios", "cases")) + metrics({ "Agent replies": r.turns, "Model failures": r.failures, "p95 processing": r.p95 + " ms", "Inference fees": "$0" }) + `<div class="box"><h3>Review queue \xB7 ${r.flags}</h3>${issues.join("") || "<p>No flagged responses. Use the flag beside a reply to send it here.</p>"}</div><div class="box"><h3>How to read these metrics</h3><p>Time covers in-process classification and response assembly. Hosted timer resolution may round to zero. Local models make no paid API requests. Infrastructure and human time are separate.</p><p>Each low-confidence reply, simulated failure or manual flag is listed once. Select a case to inspect the conversation.</p></div>`;
+    }
+    const group = (title2, arr, fn) => `<div class="box"><h3>${title2} \xB7 ${arr.length}</h3>${arr.map((l) => leadRow(l, fn)).join("") || "<p>Nothing here yet.</p>"}</div>`;
+    const delivered = ls.flatMap((l) => l.messages.filter((m) => m.delivery).map((m) => ({ ...l, delivery: m }))).sort((a, b) => b.delivery.at - a.delivery.at);
+    return title(button(icon("clock") + " Demo clock", "clock")) + group("Scheduled reminders", ls.filter((l) => l.due).sort((a, b) => a.due - b.due), (l) => l.next) + group("Human review", ls.filter((l) => l.stage === "Handoff"), (l) => l.reason) + group("Discovery calls", ls.filter((l) => l.booking), (l) => date(l.booking) + " IST \xB7 " + l.plan) + group("Delivery log \xB7 chat and demo inbox", delivered, (l) => l.delivery.delivery + " \xB7 " + date(l.delivery.at) + " \xB7 " + l.delivery.text);
+  }
+  function render() {
+    const status = portable ? portable.persistent ? "Offline" : "Session only" : "Agent online";
+    const save = portable ? button("Save copy", "portable", "save-copy", "Save copy") : "";
+    app.innerHTML = `<header><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMwODY5NTUiLz48cGF0aCBkPSJNOCAyMyAxOSA5aDEyTDIwIDIzWm0wIDggNS02aDEwbDktMTF2OWwtNyA4WiIgZmlsbD0iI2FkZjJjZCIvPjwvc3ZnPg0K" width="34" height="34" alt="">Relay</div><nav>${tabs.map((t) => button(icon(t) + t, "nav:" + t, t === page ? "on" : "")).join("")}</nav><span class="online"><i></i>${status}</span>${save}${button(icon("clock") + "<span>Demo clock</span>", "clock", "timer", "Demo clock")}</header>${page === tabs[0] ? chat(lead()) : `<main class="overview">${overview()}</main>`}`;
+    const log = document.querySelector("#log");
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+  var cases = ["I need more time to decide.", "How does this compare to Asana?", "Can I get a 40% discount?", "I\u2019m back. What did you recommend?", "We have 8 or 18 users.", "I need to talk to a human.", "Please stop contacting me."];
+  document.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-act]")?.dataset.act;
+    if (!action || busy) return;
+    const [k, v] = action.split(":"), l = lead(), id = l?.id;
+    switch (k) {
+      case "reload":
+        return request();
+      case "portable":
+        return dialog("Save a portable copy", `<p>${portable.persistent ? "Changes are saved in this browser for this file." : "Storage is unavailable. Download a copy before closing this tab."}</p><p>Download one HTML file with your leads, messages, bookings and reports. Open it on another computer to continue offline. Unsent drafts stay here.</p><p>Reminders and reports catch up when you reopen the file. The hosted workspace stays separate.</p>${button("Download HTML", "download", "primary wide")}`);
+      case "download":
+        try {
+          portable.download();
+          modal.close();
+        } catch (err) {
+          toast(err.message);
+        }
+        return;
+      case "nav":
+        page = v;
+        mobile = "";
+        break;
+      case "list":
+        mobile = "list";
+        break;
+      case "details":
+        mobile = "info";
+        break;
+      case "back":
+        mobile = "chat";
+        break;
+      case "lead":
+        selected = v;
+        page = tabs[0];
+        mobile = "chat";
+        fail = false;
+        break;
+      case "new":
+        return dialog("New lead", `<form id="create"><p>Use a fictional person and company.</p><label>Name<input name="name" maxlength="45" placeholder="Alex Singh" required autofocus></label><label>Company<input name="company" maxlength="55" placeholder="Acme Studio" required></label><label>Customer permission${channels("Off")}</label><p>Reminders stay inside the simulation.</p><button class="primary wide">Create conversation</button></form>`);
+      case "close":
+        return modal.close();
+      case "clock":
+        return dialog("Demo clock", `<h3>${date(data.now, { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} IST</h3><p>Advance all leads permanently in this demo. Due reminders and daily reports run in order. No messages leave the app.</p><div class="tools">${[24, 48, 72].map((n) => button("+" + n + " hours", "advance:" + n)).join("")}</div>`);
+      case "advance":
+        return request({ type: k, hours: +v });
+      case "flag":
+        return request({ type: k, id, index: +v });
+      case "summary":
+        return dialog("Interaction summary", `<p>${esc(l.name)} at ${esc(l.company)} \xB7 ${l.turns || 0} inbound turns</p><p>${l.seats || "Unknown"} seats \xB7 ${esc(l.needs.join(", ") || "Needs unknown")} \xB7 ${esc(l.plan || "No recommendation")}</p><p>${esc(l.stage)} \xB7 ${esc(l.intent)} \xB7 ${esc(l.next)}</p><h3>Latest model evidence</h3><p>${l.match ? esc(l.match.label + " \xB7 \u201C" + l.match.sample + "\u201D \xB7 similarity " + l.match.score) : "No match yet"}</p><small>The nearest training example informs intent. Consent, feature and booking rules take precedence.</small>`);
+      case "plans":
+        return dialog("Trello plan guide", data.catalog.map((p) => `<h3>${p.name} \xB7 $${p.annual} per user/month</h3><p>${esc(p.features)}.</p>`).join("") + '<p>USD, annual billing. Enterprise is indicative.</p><a href="https://trello.com/pricing" target="_blank" rel="noreferrer">Official Trello pricing</a>');
+      case "book":
+        return dialog("Book a discovery call", `<p>Reserve 20 minutes for ${esc(l.name)} in the demo calendar. Select a time in IST.</p><form id="book">${data.slots.map((at) => `<label class="slot"><input type="radio" name="at" value="${at}" required>${date(at)}</label>`).join("")}<button class="primary wide">Confirm booking</button></form>`);
+      case "resolve":
+        return dialog("Specialist reply", '<form id="resolve"><p>Record a human response and return this lead to the agent.</p><textarea name="text" maxlength="600" required rows="4"></textarea><button class="primary wide">Reply and resolve</button></form>');
+      case "cases":
+        return dialog("Test scenarios", `<p>Choose a draft, then edit or send it in the conversation.</p>${cases.map((x, i) => button(x, "draft:" + i, "option")).join("")}${button(fail ? "Disarm model failure" : "Fail next model call", "fail", "soft wide")}`);
+      case "draft":
+        drafts[id] = cases[v];
+        page = tabs[0];
+        mobile = "chat";
+        break;
+      case "fail":
+        fail = !fail;
+        page = tabs[0];
+        mobile = "chat";
+        break;
+      case "reports":
+        return dialog("Management inbox", `<p>Daily at 09:00 IST \xB7 Initial snapshot on first run</p>${data.reports.map((r, i) => button(icon("report") + date(r.at) + " IST", "report:" + i, "option")).join("")}`);
+      case "report":
+        return dialog("Management brief", `<pre>${esc(data.reports[v].body)}</pre><a download="relay-brief-${v}.txt" href="data:text/plain;charset=utf-8,${encodeURIComponent(data.reports[v].body)}">Download brief</a>`);
+    }
+    modal.close();
+    render();
+  });
+  document.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const type = e.target.id, values = Object.fromEntries(new FormData(e.target)), id = selected;
+    if (type === "chat") return request({ type, id, text: e.target.querySelector("textarea").value, fail });
+    if (type === "book") return request({ type, id, at: Number(values.at) });
+    request({ type, id, ...values });
+  });
+  app.addEventListener("change", (e) => {
+    if (e.target.name === "channel") request({ type: "channel", id: selected, channel: e.target.value });
+  });
+  app.addEventListener("input", (e) => {
+    if (e.target.id === "filter") {
+      filter = e.target.value;
+      document.querySelector("#list").innerHTML = list();
+    }
+    if (e.target.tagName === "TEXTAREA") drafts[selected] = e.target.value;
+  });
+  app.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "TEXTAREA" && e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      e.target.form.requestSubmit();
+    }
+  });
+  request();
+  setInterval(() => {
+    if (!document.hidden && !modal.open && !document.activeElement.matches("textarea,input,select")) request(null, true);
+  }, 15e3);
+})();
+</script></body></html>

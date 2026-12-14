@@ -1,0 +1,166 @@
+{
+  "runtime": "v25.5.0",
+  "word": {
+    "correct": 39,
+    "total": 44,
+    "p95ms": 0.125,
+    "misses": [
+      {
+        "q": "We're currently using Asana",
+        "intent": "Compare",
+        "predicted": "Clarify"
+      },
+      {
+        "q": "Why switch from ClickUp?",
+        "intent": "Compare",
+        "predicted": "Clarify"
+      },
+      {
+        "q": "Is a price reduction possible?",
+        "intent": "Discount",
+        "predicted": "Pricing"
+      },
+      {
+        "q": "Any discunt for students?",
+        "intent": "Discount",
+        "predicted": "Clarify"
+      },
+      {
+        "q": "I'm back for details",
+        "intent": "Returning",
+        "predicted": "Booking"
+      }
+    ]
+  },
+  "hybrid": {
+    "correct": 40,
+    "total": 44,
+    "p95ms": 0.408,
+    "misses": [
+      {
+        "q": "We're currently using Asana",
+        "intent": "Compare",
+        "predicted": "Clarify"
+      },
+      {
+        "q": "Why switch from ClickUp?",
+        "intent": "Compare",
+        "predicted": "Clarify"
+      },
+      {
+        "q": "Any discunt for students?",
+        "intent": "Discount",
+        "predicted": "Clarify"
+      },
+      {
+        "q": "I'm back for details",
+        "intent": "Returning",
+        "predicted": "Booking"
+      }
+    ]
+  },
+  "probes": [
+    {
+      "q": "3 people manage tasks",
+      "expected": "Free",
+      "actual": "Free",
+      "price": "$0",
+      "priceMatch": true
+    },
+    {
+      "q": "10 users track simple tasks",
+      "expected": "Free",
+      "actual": "Free",
+      "price": "$0",
+      "priceMatch": true
+    },
+    {
+      "q": "11 people with simple boards",
+      "expected": "Standard",
+      "actual": "Standard",
+      "price": "$660/year",
+      "priceMatch": true
+    },
+    {
+      "q": "5 users with custom fields",
+      "expected": "Standard",
+      "actual": "Standard",
+      "price": "$300/year",
+      "priceMatch": true
+    },
+    {
+      "q": "15 users need unlimited boards",
+      "expected": "Standard",
+      "actual": "Standard",
+      "price": "$900/year",
+      "priceMatch": true
+    },
+    {
+      "q": "6 seats with reporting",
+      "expected": "Premium",
+      "actual": "Premium",
+      "price": "$720/year",
+      "priceMatch": true
+    },
+    {
+      "q": "8 people need timeline views",
+      "expected": "Premium",
+      "actual": "Premium",
+      "price": "$960/year",
+      "priceMatch": true
+    },
+    {
+      "q": "we have 13 users and need a calendar",
+      "expected": "Premium",
+      "actual": "Premium",
+      "price": "$1,560/year",
+      "priceMatch": true
+    },
+    {
+      "q": "45 users need SSO",
+      "expected": "Enterprise",
+      "actual": "Enterprise",
+      "price": "$17.5",
+      "priceMatch": true
+    },
+    {
+      "q": "20 users need organization-wide permissions",
+      "expected": "Enterprise",
+      "actual": "Enterprise",
+      "price": "$17.5",
+      "priceMatch": true
+    },
+    {
+      "q": "we have 7 users",
+      "expected": null,
+      "actual": null,
+      "priceMatch": null
+    },
+    {
+      "q": "we need custom fields",
+      "expected": null,
+      "actual": null,
+      "priceMatch": null
+    },
+    {
+      "q": "we have 9 or 17 people and need reporting",
+      "expected": null,
+      "actual": null,
+      "priceMatch": null
+    },
+    {
+      "q": "5 people with 15 boards",
+      "expected": "Standard",
+      "actual": "Standard",
+      "price": "$300/year",
+      "priceMatch": true
+    },
+    {
+      "q": "team of 4 with unlimited automation",
+      "expected": "Premium",
+      "actual": "Premium",
+      "price": "$480/year",
+      "priceMatch": true
+    }
+  ]
+}

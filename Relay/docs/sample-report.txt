@@ -1,0 +1,29 @@
+RELAY   /   MANAGEMENT BRIEF    ·    15 Dec, 9:00 am IST    ·    Synthetic data
+
+Last 24 hours
+10 inbound messages, 1 reminders delivered, 1 reservations created.
+
+Pipeline at close
+8 leads, 8 engaged, 7 ever qualified, 1 bookings on file (12.5%).
+PLANS   Premium 3  /  Standard 2  /  Enterprise 1  /  Free 1
+OBJECTIONS   Hesitant 1  /  Compare 1  /  Discount 1  /  Budget 1
+LOSSES   Budget 1
+
+Agent performance
+16 responses, 0 inference failures, 0 review flags, p95 3.28 ms (in-process).
+Local inference API spend $0. Hosting and operator time excluded.
+
+Recommended actions
+- Review 1 specialist case(s) before any new outreach.
+- Hesitant came up with 1 lead(s). Prepare a short trial checklist for decision makers.
+- 4 qualified lead(s) have no booking. Test a shorter call invitation on the next inbound turn.
+
+Lead details
+Maya Patel  |  Premium  |  Hesitant  |  Qualified  |  Chat follow-up · 16 Dec, 11:25 am IST
+Ethan Cole  |  Standard  |  Compare  |  Qualified  |  Inbox follow-up · 15 Dec, 11:08 am IST
+Priya Nair  |  Premium  |  Booking  |  Booked  |  Discovery call · 15 Dec, 11:00 am IST
+Noah Kim  |  Enterprise  |  Human  |  Handoff  |  Specialist review · Customer request or policy review
+Leah Morgan  |  Free  |  Pricing  |  Qualified  |  Chat follow-up · 15 Dec, 9:06 am IST
+Sam Rivera  |  Standard  |  Discount  |  Qualified  |  Inbox follow-up · 18 Dec, 8:21 am IST
+Ira Das  |  Premium  |  Decline  |  Lost  |  Closed · Budget
+Zoe Chen  |  Open  |  Discovery  |  Engaged  |  Confirm team size
